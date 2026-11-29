@@ -123,7 +123,9 @@ fn decode_frames_with_limits(
     validate_dimensions(second_buf.width(), second_buf.height())?;
 
     if max_frames < 2 {
-        return Err(format!("Animation has too many frames; limit is {max_frames}"));
+        return Err(format!(
+            "Animation has too many frames; limit is {max_frames}"
+        ));
     }
 
     let first_bytes = first_frame.buffer().len() as u64;
@@ -140,7 +142,9 @@ fn decode_frames_with_limits(
 
     while let Some(frame) = next_frame(&mut frames)? {
         if decoded.len() >= max_frames {
-            return Err(format!("Animation has too many frames; limit is {max_frames}"));
+            return Err(format!(
+                "Animation has too many frames; limit is {max_frames}"
+            ));
         }
         validate_dimensions(frame.buffer().width(), frame.buffer().height())?;
         decoded_bytes = decoded_bytes.saturating_add(frame.buffer().len() as u64);
@@ -410,7 +414,10 @@ mod tests {
         assert_eq!(decoded.animation_frames.len(), 2);
         assert_eq!(decoded.animation_frames[0].delay, Duration::from_millis(80));
         assert_eq!(decoded.bytes_size, 2 * 2 * 4 * 2);
-        assert!(Arc::ptr_eq(&decoded.color_image, &decoded.animation_frames[0].color_image));
+        assert!(Arc::ptr_eq(
+            &decoded.color_image,
+            &decoded.animation_frames[0].color_image
+        ));
         let _ = std::fs::remove_file(path);
     }
 
