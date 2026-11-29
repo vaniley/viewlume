@@ -4,6 +4,11 @@ All notable changes to Viewlume are documented in this file. The project follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix 4× overestimated RAM cache weight for animated images, and share the first animation frame instead of duplicating it in memory.
+- Decode only a single frame when generating thumbnails for animated GIF and WebP files, avoid decoding animated files twice, enforce animation frame and memory limits lazily during decoding, and apply EXIF orientation to animation frames.
+
 ## [0.3.1] - 2026-11-21
 
 ### Fixed
