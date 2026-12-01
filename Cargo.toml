@@ -44,7 +44,7 @@ kamadak-exif = "0.6"
 
 # Concurrency and Data Structures
 crossbeam-channel = "0.5"
-quick_cache = "0.6"
+quick_cache = "0.7"
 
 # Configuration and File Management
 serde = { version = "1.0", features = ["derive"] }
