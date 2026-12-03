@@ -5,9 +5,18 @@ updates:
     schedule:
       interval: monthly
     labels: [dependencies]
+    groups:
+      # egui and eframe must move together, otherwise each PR fails to build alone
+      egui:
+        patterns: ["egui*", "eframe", "epaint*", "emath", "ecolor"]
+      cargo-patch:
+        update-types: ["patch"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: monthly
     labels: [dependencies]
+    groups:
+      actions:
+        patterns: ["*"]
